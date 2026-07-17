@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv01";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: rgba(245, 176, 86, 0.28);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Frosted-glass panel used for cards */
+  .panel {
+    @apply rounded-2xl border border-white/[0.08] bg-surface/70 backdrop-blur-xl shadow-panel;
+  }
+
+  .panel-hover {
+    @apply transition-all duration-300 hover:border-purple/40 hover:shadow-glow;
+  }
+
+  /* --- Button law: buttons SHRINK on hover and flip to accent. Never grow. --- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+      transition-transform duration-200 ease-out will-change-transform
+      disabled:cursor-not-allowed disabled:opacity-50 select-none;
+  }
+  .btn-primary {
+    @apply btn bg-purple text-white shadow-glow hover:scale-95 active:scale-90 hover:bg-glow;
+  }
+  /* The lasso — golden action for the money moment */
+  .btn-gold {
+    @apply btn bg-gold text-[#2a1a05] shadow-glow-gold hover:scale-95 active:scale-90 hover:bg-gold-soft;
+  }
+  .btn-ghost {
+    @apply btn border border-white/[0.12] bg-white/[0.03] text-ink
+      hover:scale-95 active:scale-90 hover:border-purple/60 hover:text-glow;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-ink placeholder:text-muted/60
+      outline-none transition focus:border-purple/60 focus:ring-2 focus:ring-purple/20;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04]
+      px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-lavender;
+  }
+
+  /* Mono uppercase eyebrow — used to open every section */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-faint;
+  }
+
+  .label {
+    @apply mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-faint;
+  }
+
+  /* Editorial section wrapper */
+  .section {
+    @apply mx-auto max-w-6xl px-6 py-28 border-t border-line;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-b from-white to-lavender bg-clip-text text-transparent;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(180deg, #ffce8a, #f5b056);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Shimmering underline used on the "get it back" line */
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      #b9a9ff 0%,
+      #ffffff 20%,
+      #f5b056 40%,
+      #b9a9ff 60%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+  /* Editorial tracking for oversized display type */
+  .display-tight {
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+}
+
+/* Film grain overlay — the signature Monad texture */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(131, 110, 249, 0.3);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(131, 110, 249, 0.5);
+}

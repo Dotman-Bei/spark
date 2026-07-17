@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# env
+.env
+**/.env
+!**/.env.example
+
+# hardhat
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+
+# next.js
+web/.next/
+web/out/
+web/build/
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
+.vercel
